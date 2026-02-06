@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    text-align: center;
+    padding: 15px;
+}
+
+.container {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    max-width: 360px;
+    width: 100%;
+}
+
+/* экраны */
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    position: relative;
+    height: 110px;
+}
+
+button {
+    padding: 10px 22px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    left: 30%;
+}
+
+#noBtn {
+    background-color: #ccc;
+    color: #333;
+    left: 60%;
+}
+
+/* кнопка 2ГИС */
+.link-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* 💖 сердечки */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    color: #ff4d6d;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 🩷 ЭКРАН 1 -->
+    <div class="screen active" id="screen1">
+        <h1>Will you be my Valentine? 💖</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes 💘</button>
+            <button id="noBtn">No 🙈</button>
+        </div>
+    </div>
+
+    <!-- 💕 ЭКРАН 2 -->
+    <div class="screen" id="screen2">
+        <h1>Our Date Spot 💖</h1>
+        <p style="color:#ff4d6d;font-size:18px;">
+            Our romantic date will be here ✨
+        </p>
+
+        <a class="link-btn"
+           href="https://2gis.kz/astana/geo/70000001088021790"
+           target="_blank">
+            Open in 2GIS 📍
+        </a>
+    </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+
+// No убегает
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES → смена экрана
+yesBtn.addEventListener("click", () => {
+    screen1.classList.remove("active");
+    screen2.classList.add("active");
+    createHearts();
+});
+
+// сердечки
+function createHearts() {
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
